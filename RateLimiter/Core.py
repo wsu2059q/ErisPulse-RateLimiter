@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
-from ErisPulse.Core.Bases import BaseModule
+from ErisPulse.Core.Bases import BaseModule, ModuleMeta
 from ErisPulse.Core.Event import message
 from ErisPulse.loaders import ModuleLoadStrategy
 from ErisPulse.runtime.config_schema import BaseConfig
@@ -36,6 +36,8 @@ _I18N_DOMAIN = "rate_limiter"
 _TRANSLATIONS: dict[str, dict[str, str]] = {
     # -------------------- 简体中文 --------------------
     "zh-CN": {
+        # 元信息
+        "rate_limiter.meta.description": "消息速率限制，防止刷屏（固定/滑动窗口、多维度限流、白名单免疫）",
         # 配置描述
         "rate_limiter.enabled": "是否启用速率限制",
         "rate_limiter.max_messages": "时间窗口内允许的最大消息数",
@@ -64,6 +66,8 @@ _TRANSLATIONS: dict[str, dict[str, str]] = {
     },
     # -------------------- 繁体中文 --------------------
     "zh-TW": {
+        # 元資訊
+        "rate_limiter.meta.description": "訊息速率限制，防止洗頻（固定/滑動視窗、多維度限流、白名單免疫）",
         "rate_limiter.enabled": "是否啟用速率限制",
         "rate_limiter.max_messages": "時間窗口內允許的最大訊息數",
         "rate_limiter.window_seconds": "時間窗口大小（秒）",
@@ -90,6 +94,8 @@ _TRANSLATIONS: dict[str, dict[str, str]] = {
     },
     # -------------------- English --------------------
     "en": {
+        # meta
+        "rate_limiter.meta.description": "Message rate limiting to prevent spam (fixed/sliding window, multi-dimensional limits, whitelist immunity)",
         "rate_limiter.enabled": "Enable rate limiting",
         "rate_limiter.max_messages": "Maximum messages allowed within the time window",
         "rate_limiter.window_seconds": "Time window size (seconds)",
@@ -116,6 +122,8 @@ _TRANSLATIONS: dict[str, dict[str, str]] = {
     },
     # -------------------- 日本語 --------------------
     "ja": {
+        # メタ情報
+        "rate_limiter.meta.description": "メッセージのレート制限でスパムを防止（固定/スライディングウィンドウ、多次元制限、ホワイトリスト免除）",
         "rate_limiter.enabled": "レート制限を有効にする",
         "rate_limiter.max_messages": "時間枠内で許可される最大メッセージ数",
         "rate_limiter.window_seconds": "時間枠のサイズ（秒）",
@@ -142,6 +150,8 @@ _TRANSLATIONS: dict[str, dict[str, str]] = {
     },
     # -------------------- Русский --------------------
     "ru": {
+        # Метаданные
+        "rate_limiter.meta.description": "Ограничение частоты сообщений для защиты от спама (фиксированное/скользящее окно, многомерные лимиты, белый список)",
         "rate_limiter.enabled": "Включить ограничение частоты",
         "rate_limiter.max_messages": "Максимальное количество сообщений в окне",
         "rate_limiter.window_seconds": "Размер временного окна (сек)",
@@ -299,9 +309,28 @@ class Main(BaseModule):
     可在运行时通过配置热更新调整阈值。
     """
 
-    min_sdk_version = "2.10.0"
-
     ConfigClass = RateLimiterConfig
+
+    @staticmethod
+    def get_meta() -> ModuleMeta:
+        """
+        返回模块介绍元信息
+
+        :return: 模块元信息
+        """
+        return ModuleMeta(
+            name="RateLimiter",
+            description={
+                "i18n": "rate_limiter.meta.description",
+                "default": "消息速率限制，防止刷屏（固定/滑动窗口、多维度限流、白名单免疫）",
+            },
+            version="1.0.2",
+            author="wsu2059q",
+            group="管理",
+            tags=["限流", "反刷屏", "ratelimit"],
+            min_sdk_version="2.10.0",
+            services=[],
+        )
 
     def __init__(self, sdk):
         self.sdk = sdk
