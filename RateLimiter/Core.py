@@ -299,6 +299,8 @@ class Main(BaseModule):
     可在运行时通过配置热更新调整阈值。
     """
 
+    min_sdk_version = "2.10.0"
+
     ConfigClass = RateLimiterConfig
 
     def __init__(self, sdk):
